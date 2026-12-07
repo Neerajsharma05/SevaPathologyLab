@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette inspired by the supplied banner: deep teal + navy, calm neutrals */
+  --color-brand-50: #f0fafa;
+  --color-brand-100: #d5f0ee;
+  --color-brand-600: #0d6b64;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-navy-700: #1e3a5f;
+  --color-navy-900: #12263f;
+  --color-surface: #f8faf9;
+  --color-ink: #1f2933;
+  --color-muted: #52606d;
+  --color-line: #dde4e8;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    line-height: 1.65;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-navy-900;
+    line-height: 1.2;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-navy-700);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+/* Hide horizontal and vertical scrollbars while preserving scroll functionality */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;             /* Chrome, Safari, and Opera */
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-base font-semibold transition-colors duration-150;
+  }
+  .btn-primary {
+    @apply bg-brand-700 text-white hover:bg-brand-800;
+  }
+  .btn-outline {
+    @apply border border-brand-700 bg-white text-brand-800 hover:bg-brand-50;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-white p-5;
+  }
+  .section-title {
+    @apply text-2xl font-bold sm:text-3xl;
+  }
+  .eyebrow {
+    @apply mb-2 text-sm font-semibold uppercase tracking-wide text-brand-700;
+  }
+}
+
+/* Subtle fade/slide-in on section entry. Disabled for reduced-motion users. */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

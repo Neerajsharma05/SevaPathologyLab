@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO (launch): replace with the final production domain
+Sitemap: https://YOUR-DOMAIN/sitemap.xml
